@@ -1,70 +1,95 @@
-# Getting Started with Create React App
+# Advanced Select Component
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project implements a **custom Advanced Select (Dropdown) component** built with **React**, using Headless UI and Tailwind CSS.
 
-## Available Scripts
+The component is designed to be stable, reusable, and production-ready, with safe defaults to prevent runtime crashes.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+1. Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+ -  Built with **Headless UI Listbox**
+ -  Styled using **Tailwind CSS**
+ -  Multi-select support
+ -  Item grouping
+ -  Select All / Clear All
+ -  Display selected count
+ -  Scroll support for long lists
+ -  Safe defaults (no crash on undefined/null props)
+ -  Fully tested and working
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+2. Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+ - src/
+  -- components/
+   --- Select/
+   --- SelectFooter.jsx
+   --- SelectList.jsx
+   --- SelectOption.jsx
+   --- SelectSearch
+   --- useSelect.js
+ - App.jsx
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. File Responsibilities
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Select.jsx**  
+  Main component that wraps Headless UI Listbox and handles props.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **SelectList.jsx**  
+  Renders grouped options and highlights search matches.
 
-### `npm run eject`
+- **SelectFooter.jsx**  
+  Displays selected count and Select All / Clear All button.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **useSelect.js**  
+  Custom hook managing:
+    - selection state
+    - filtering
+    - grouping
+    - select all logic
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **SelectOption**
+  Wraps Listbox.Option from Headless UI.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **SelectSearch**
+  Manages local input state.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## Component Props
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Prop        | Type     | Description                          | Default       |
+|-------------|----------|--------------------------------------|---------------|
+| options     | Array    | List of items `{ id, label, group }` | `[]`          |
+| value       | Array    | Selected items                       | `[]`          |
+| onChange    | Function | Callback when selection changes      | —             |
+| multiple    | Boolean  | Enables multi-select                 | `true`        |
+| searchable  | Boolean  | Enables search                       | `false`       |
+| placeholder | String   | Placeholder text                     | `"Select..."` |
+| maxHeight   | Number   | Max dropdown height                  | `300`         |
+| groupBy     | Function | Function for grouping items          | —             |
+| query       | String   | Search query                         | `""`          |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+### Stability & Error Prevention
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+ This component avoids the common error
 
-### Analyzing the Bundle Size
+ All props are validated with safe defaults:
+  - options defaults to []
+  - value defaults to []
+  - grouped always defaults to {}
+  - This guarantees no crashes even if data is missing or delayed.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+#### Notes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+ Virtualization was intentionally removed to improve stability.
+ Designed to work both with static data and server-fetched data.
+ Can be easily extended with async search or API integration.
